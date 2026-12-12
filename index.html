@@ -58,72 +58,127 @@ background:radial-gradient(circle at 36% 30%,#3d7fe0,#17408f 38%,#0a1c45 62%,#02
 .go{background:var(--glass);border:1px solid var(--line);padding:7px 22px;letter-spacing:.2em;font-size:12px;text-transform:uppercase;backdrop-filter:blur(6px);transition:border-color .3s,background .3s,transform .3s}
 .go:hover{border-color:var(--acc);background:rgba(95,208,255,.12);transform:translateY(-2px)}
 /* registry */
-main{max-width:980px;margin:0 auto;padding:0 18px 70px}
-.tools{position:sticky;top:0;z-index:20;display:flex;gap:10px;flex-wrap:wrap;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent);margin-bottom:6px}
-input,select{font:inherit;font-weight:300;color:var(--text);background:var(--glass);border:1px solid var(--line);padding:9px 12px;outline:0;border-radius:0;transition:border-color .3s}
-input{flex:1;min-width:200px}
-input:focus,select:focus{border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:0 18px 70px}
+.tools{position:sticky;top:0;z-index:20;padding:12px 0 10px;background:linear-gradient(var(--bg) 82%,transparent);display:grid;gap:8px}
+.tr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbox{position:relative;flex:1;min-width:220px;display:flex}
+.sbox input{width:100%;padding-right:34px}
+.sbox .x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;background:none;border:0;color:var(--dim);font-size:18px;line-height:1;transition:color .2s,transform .2s}
+.sbox .x:hover{color:#fff;transform:translateY(-50%) scale(1.15)}
+input,select{font:inherit;font-weight:300;color:var(--text);background:var(--glass);border:1px solid var(--line);padding:9px 12px;outline:0;border-radius:0;transition:border-color .3s,background .3s}
+input:hover,select:hover{border-color:rgba(150,195,255,.34)}
+input:focus,select:focus{border-color:var(--acc);background:rgba(95,208,255,.06)}
 select option{background:#050a16}
-.sum{width:100%;color:var(--dim);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.cat{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);margin-bottom:-1px;opacity:0;animation:up .7s var(--ease) forwards;animation-delay:calc(var(--c)*40ms);transition:border-color .5s}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tb,.btn,.seg button{font:inherit;font-size:13px;font-weight:300;color:var(--text);background:var(--glass);border:1px solid var(--line);padding:7px 14px;cursor:pointer;transition:border-color .25s,background .25s,transform .12s,color .25s}
+.tb:hover,.btn:hover,.seg button:hover{border-color:rgba(95,208,255,.6);background:rgba(95,208,255,.08)}
+.tb:active,.btn:active,.seg button:active,.chip:active,.go:active{transform:translateY(1px) scale(.98);background:rgba(95,208,255,.16)}
+.tb:focus-visible,.btn:focus-visible,.seg button:focus-visible,.chip:focus-visible,.x:focus-visible,.nv:focus-visible,.ch:focus-visible,.sp:focus-visible,.cd:focus-visible,.rf:focus-visible,a:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.seg{display:flex}.seg button{margin-left:-1px}.seg button[aria-pressed=true]{background:rgba(95,208,255,.16);border-color:var(--acc);color:#fff;position:relative;z-index:1}
+.tb[aria-pressed=true]{border-color:var(--acc);color:#fff;background:rgba(95,208,255,.12)}
+.stt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-height:26px}
+.stt b{color:var(--text);font-weight:400}
+.fc{font:inherit;font-size:12px;letter-spacing:.04em;text-transform:none;color:var(--acc);background:rgba(95,208,255,.08);border:1px solid rgba(95,208,255,.4);padding:1px 10px;cursor:pointer;transition:background .2s,transform .12s;animation:chin .35s var(--ease)}
+.fc:hover{background:rgba(95,208,255,.2)}.fc:active{transform:scale(.96)}
+@keyframes chin{from{opacity:0;transform:scale(.9)}}
+.fc.rs{border-color:var(--line);color:var(--dim);background:none}
+mark{background:rgba(95,208,255,.22);color:#fff;padding:0 1px}
+.cat{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);margin-bottom:-1px;transition:border-color .5s}
+.anim .cat{animation:up .7s var(--ease) backwards;animation-delay:calc(var(--c)*35ms)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
 .cat.open{border-color:rgba(95,208,255,.4)}
-.cat>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;transition:background .3s}
-.cat>button:hover{background:rgba(95,208,255,.06)}
-.cat>button:focus-visible,.sp:focus-visible{outline:1px solid var(--acc);outline-offset:-2px}
+.ch{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;transition:background .3s}
+.ch:hover{background:rgba(95,208,255,.06)}
+.ch:active{background:rgba(95,208,255,.12)}
 .thumb{width:30px;height:42px;flex:none;border:1px solid rgba(255,255,255,.14);overflow:hidden;transition:transform .5s var(--ease)}
 .thumb svg{width:100%;height:100%;display:block}
-.cat>button:hover .thumb{transform:translateY(-2px)}
+.ch:hover .thumb{transform:translateY(-2px)}
 .num{color:var(--dim);width:24px;font-variant-numeric:tabular-nums}
 .nm{flex:1;letter-spacing:.06em;font-size:16px}
-.ct{color:var(--dim);font-size:13px}
-.chev{width:7px;height:7px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);transform:rotate(-45deg);transition:transform .4s var(--ease)}
+.ct{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.chev{width:7px;height:7px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);transform:rotate(-45deg);transition:transform .45s var(--ease)}
 .cat.open .chev{transform:rotate(45deg)}
-.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.cat.open .bd{grid-template-rows:1fr}
+.bd{display:grid;grid-template-rows:0fr;opacity:.4;transition:grid-template-rows .55s var(--ease),opacity .55s var(--ease)}
+.cat.open .bd{grid-template-rows:1fr;opacity:1}
 .bd>div{overflow:hidden}
 .ls{border-top:1px solid var(--line)}
-.sp{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:baseline;width:100%;padding:9px 16px;cursor:pointer;border-bottom:1px solid rgba(150,195,255,.08);opacity:0;transform:translateX(-8px);transition:background .3s,box-shadow .3s}
+.sp{display:flex;gap:14px;align-items:baseline;width:100%;padding:9px 16px;cursor:pointer;border-bottom:1px solid rgba(150,195,255,.08);transition:background .3s,box-shadow .3s}
 .sp:last-child{border:0}
-.cat.open .sp{animation:in .5s var(--ease) forwards;animation-delay:calc(var(--i)*40ms)}
-@keyframes in{to{opacity:1;transform:none}}
 .sp:hover{background:rgba(95,208,255,.07);box-shadow:inset 2px 0 var(--acc)}
+.sp:active{background:rgba(95,208,255,.14)}
+.pop .sp,.pop .cd{animation:inr .5s var(--ease) backwards;animation-delay:calc(var(--i)*40ms)}
+@keyframes inr{from{opacity:0;transform:translateX(-8px)}}
 .sn{width:150px;flex:none;font-weight:400;transition:transform .3s var(--ease)}
 .sp:hover .sn{transform:translateX(4px)}
 .sd{flex:1;color:var(--dim);font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(95,208,255,.45);color:var(--acc);padding:0 8px;flex:none;white-space:nowrap}
 .tag::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px;animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
-.empty{text-align:center;color:var(--dim);padding:40px 0}
-footer{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.2em;padding:0 0 40px;text-transform:uppercase}
-/* sheet */
-dialog{background:rgba(5,10,22,.94);color:var(--text);border:1px solid rgba(95,208,255,.4);padding:0;width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 0 60px rgba(95,208,255,.18);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .35s var(--ease),transform .45s var(--ease),overlay .35s allow-discrete,display .35s allow-discrete}
-dialog[open]{opacity:1;transform:none}
-@starting-style{dialog[open]{opacity:0;transform:translateY(16px) scale(.97)}}
-dialog::backdrop{background:rgba(0,2,8,.78);backdrop-filter:blur(4px);opacity:0;transition:opacity .4s var(--ease)}
-dialog[open]::backdrop{opacity:1}
-@starting-style{dialog[open]::backdrop{opacity:0}}
-.ban{height:150px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.ban svg{width:100%;height:100%;display:block}
-.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(5,10,22,.95))}
-.sh{padding:0 26px 24px;margin-top:-44px;position:relative;z-index:2}
-.sh h2{margin:0 0 6px;font-weight:200;font-size:30px;letter-spacing:.1em}
-.sh p{color:var(--dim);margin:14px 0 18px}
-dl{display:grid;grid-template-columns:130px 1fr;margin:0;border-top:1px solid var(--line)}
-dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;opacity:0;animation:in .5s var(--ease) forwards}
-dt{color:var(--dim)}
-dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.22s}dl>:nth-child(n+5){animation-delay:.29s}
+.rf{font-size:12px;color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(143,164,191,.35);flex:none;transition:color .2s,border-color .2s}
+.rf:hover{color:var(--acc);border-color:var(--acc)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:12px;border-top:1px solid var(--line)}
+.cd{border:1px solid var(--line);background:rgba(3,7,16,.7);cursor:pointer;display:flex;flex-direction:column;transition:border-color .3s,transform .35s var(--ease),background .3s}
+.cd:hover{border-color:var(--acc);transform:translateY(-3px);background:rgba(95,208,255,.05)}
+.cd:active{transform:scale(.98)}
+.ci,.dimg{position:relative;overflow:hidden;background:#050a16}
+.ci{aspect-ratio:4/3;border-bottom:1px solid var(--line)}
+.ci img,.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+.ci img.ok,.dimg img.ok{opacity:1}
+.cd:hover .ci img{transform:scale(1.04)}
+.ci::before,.dimg::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(95,208,255,.1) 50%,transparent 70%) 0 0/200% 100%;animation:sh 1.6s linear infinite}
+.ldd::before,.fb::before{display:none}
+@keyframes sh{to{background-position:-200% 0}}
+.fb svg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
+.fbn{position:absolute;left:8px;bottom:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);text-shadow:0 0 6px #000;z-index:2}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h4{margin:0;font-weight:400;font-size:16px;letter-spacing:.04em}
+.cb p{margin:0;color:var(--dim);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.empty{text-align:center;color:var(--dim);padding:56px 0;border:1px solid var(--line);background:var(--glass)}
+.empty p{margin:0 0 14px}
+footer{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.14em;padding:0 16px 40px;text-transform:uppercase;line-height:1.9}
+footer a{color:var(--dim)}
+/* dossier drawer */
+#scrim{position:fixed;inset:0;background:rgba(0,2,8,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s var(--ease);z-index:60}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:rgba(4,8,18,.98);border-left:1px solid rgba(95,208,255,.4);z-index:70;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s;box-shadow:-24px 0 60px rgba(0,0,0,.55)}
+#drawer.on{transform:none;visibility:visible;transition:transform .6s var(--ease)}
+.dh{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(4,8,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dn{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.nv{width:32px;height:32px;background:none;border:1px solid var(--line);color:var(--text);font-size:18px;line-height:1;cursor:pointer;transition:border-color .25s,background .25s,transform .12s}
+.nv:hover{border-color:var(--acc);background:rgba(95,208,255,.1)}.nv:active{transform:scale(.92)}
+.dimg{aspect-ratio:16/10;border-bottom:1px solid var(--line)}
+.dcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 24px;font-size:12px;color:var(--dim);letter-spacing:.06em;border-bottom:1px solid var(--line)}
+.dcap a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(95,208,255,.4)}
+.dcap a:hover{border-color:var(--acc)}
+.db{padding:20px 24px 28px}
+.db h2{margin:10px 0 8px;font-weight:200;font-size:32px;letter-spacing:.1em;line-height:1.15}
+.lead{color:var(--text);margin:0 0 18px;font-size:15px;line-height:1.7}
+.meta{display:grid;grid-template-columns:120px 1fr;margin:0 0 6px;border-top:1px solid var(--line)}
+.meta dt,.meta dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.meta dt{color:var(--dim)}
+.ds{padding:14px 0;border-bottom:1px solid var(--line);animation:dsin .6s var(--ease) backwards;animation-delay:calc(.2s + var(--k)*70ms)}
+@keyframes dsin{from{opacity:0;transform:translateY(10px)}}
+.ds h3{margin:0 0 4px;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.ds p{margin:0;color:#b9cbe3;font-size:14.5px;line-height:1.7}
+.ds.fl p{border-left:1px solid rgba(95,208,255,.5);padding-left:12px}
 .sim{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
 .sim>span{width:100%;color:var(--dim);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.chip,.close{background:none;border:1px solid var(--line);padding:3px 12px;font-size:13px;transition:border-color .3s,background .3s,transform .3s}
-.chip:hover,.close:hover{border-color:var(--acc);background:rgba(95,208,255,.1);transform:translateY(-2px)}
-.close{margin-top:18px;padding:6px 22px;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.chip{font:inherit;font-size:13px;font-weight:300;color:var(--text);background:none;border:1px solid var(--line);padding:3px 12px;cursor:pointer;transition:border-color .25s,background .25s,transform .12s}
+.chip:hover{border-color:var(--acc);background:rgba(95,208,255,.1)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+#drawer.sw .db,#drawer.sw .dimg,#drawer.sw .dcap{animation:swp .5s var(--ease) backwards}
+@keyframes swp{from{opacity:0;transform:translateX(18px)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:rgba(4,8,18,.96);border:1px solid rgba(95,208,255,.5);padding:8px 18px;font-size:13px;letter-spacing:.06em;z-index:90;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .ff circle{animation:fl 5s ease-in-out infinite alternate}
 .ff circle:nth-child(2n){animation-duration:7s;animation-delay:-2s}.ff circle:nth-child(3n){animation-duration:4s;animation-delay:-1s}
 @keyframes fl{to{transform:translate(5px,-9px);opacity:.3}}
-@media(max-width:700px){.hero{height:740px;--wy:452px;--pw:112px;--ph:196px}.planet{top:-190px;width:290px;height:290px;margin-left:-145px;background-size:cover}.planet::before{background-size:580px 290px}.logo{top:110px}.stage{top:206px;height:290px}.panel{top:56px}.nb{top:206px;height:290px;width:38px}.cap{top:540px}.sd{display:none}.sn{flex:1}.tag{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.cat,.sp,dt,dd{opacity:1;transform:none}}
+@media(max-width:700px){.hero{height:740px;--wy:452px;--pw:112px;--ph:196px}.planet{top:-190px;width:290px;height:290px;margin-left:-145px;background-size:cover}.planet::before{background-size:580px 290px}.logo{top:110px}.stage{top:206px;height:290px}.panel{top:56px}.nb{top:206px;height:290px;width:38px}.cap{top:540px}.sd,.sp .tag{display:none}.sn{flex:1}.meta{grid-template-columns:100px 1fr}.db{padding:18px 18px 26px}.dcap{padding:8px 18px}}
+body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+body.rm .planet::before{animation:none}
+@media(prefers-reduced-motion:reduce){body:not(.rm-off) *,body:not(.rm-off) *::before,body:not(.rm-off) *::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
+
 </head>
 <body>
 <canvas id="stars"></canvas>
@@ -151,182 +206,37 @@ dl>:nth-child(-n+2){animation-delay:.15s}dl>:nth-child(n+3):nth-child(-n+4){anim
 </header>
 
 <main id="reg">
-<div class="tools">
-<input id="q" type="search" placeholder="Search species, traits or divisions" aria-label="Search species">
+<div class="tools" id="tools">
+<div class="tr">
+<div class="sbox"><input id="q" type="search" placeholder="Search species, traits or divisions  ( / )" aria-label="Search species" autocomplete="off"><button class="x" id="clr" hidden aria-label="Clear search">&times;</button></div>
 <select id="sel" aria-label="Filter by division"><option value="">All divisions</option></select>
-<div class="sum" id="sum"></div>
+<select id="kind" aria-label="Filter by reference type"><option value="">All reference types</option></select>
 </div>
-<div id="dir"></div>
-<p class="empty" id="none" hidden>No species match.</p>
+<div class="tr">
+<div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="true">List</button><button data-view="cards" aria-pressed="false">Cards</button></div>
+<button class="tb" id="expAll">Expand all</button>
+<button class="tb" id="colAll">Collapse all</button>
+<button class="tb" id="rm" aria-pressed="false">Reduced motion: off</button>
+</div>
+<div class="stt" id="status" aria-live="polite"></div>
+</div>
+<div id="dir" class="anim"></div>
+<div class="empty" id="none" hidden><p id="noneMsg">No species match.</p><button class="btn" id="reset">Reset filters</button></div>
 </main>
-<footer>A.R.A. FLARE &middot; Species Directory</footer>
-<dialog id="dlg"><div id="sheet"></div></dialog>
+<footer>A.R.A. FLARE &middot; Species Directory<br>Reference images and links from Wikipedia and Wikimedia Commons. Each linked article lists image credits and licenses.</footer>
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Species dossier" aria-hidden="true"></aside>
+<div id="toast" role="status" aria-live="polite"></div>
 
+<script src="data/species-a.js"></script>
+<script src="data/species-b.js"></script>
+<script src="data/species-c.js"></script>
+<script src="data/refs.js"></script>
 <script>
-// Edit the registry here. Each species: [name, description] or [name, description, "TAG"]. Tag defaults to A.R.A. FLARE.
+// Species content lives in data/species-a.js, species-b.js and species-c.js
 const TAG="A.R.A. FLARE";
-const DIRECTORY=[
-["Canid & Fox Demi-Humans","CANID & FOX",[
-["Kitsune Kin","Fox-eared and tailed demi-humans who live right alongside humans in cities and towns, known for quick reflexes and sharp night hearing."],
-["Timber Wolfkin","Broad-shouldered wolf demi-humans with keen scent instincts who work normal shifts in shops, patrols, and delivery crews."],
-["Coyote Folk","Street-smart canid demi-humans with scruffy tails and quick wit who fit easily into markets, trade, and everyday neighborhoods."],
-["Jackal Kin","Desert-adapted canid demi-humans with lean builds and tall ears who handle long hours in warm climates without fuss."],
-["Husky Folk","Sturdy, expressive sled-canid demi-humans with thick coats and friendly energy who are common in northern towns."],
-["Houndkin","Loyal, steady-paced dog demi-humans with floppy or perked ears who make reliable neighbors, guards, and teammates."],
-["Fennec Kin","Small-framed desert fox demi-humans with oversized ears and light steps who squeeze into tight spots and catch quiet sounds."],
-["Shiba Folk","Compact, proud fox-like demi-humans with curled tails and stubborn habits who live ordinary lives in suburbs and port towns."],
-["Dingo Kin","Lean, quiet bush-canid demi-humans who move smoothly across rough ground and blend easily into frontier communities."]]],
-["Ursine & Heavy Demi-Humans","URSINE & HEAVY",[
-["Grizzly Kin","Heavy-set bear demi-humans with rounded ears and natural strength who work in construction, hauling, and kitchen prep."],
-["Panda Folk","Calm, round-eared bear demi-humans with distinct dark-and-light markings who tend to take life at a slower, steadier pace."],
-["Polar Kin","Tall, pale-coated ursine demi-humans built for cold weather and heavy lifting along northern docks and mountain roads."],
-["Black Bear Folk","Adaptable forest-bear demi-humans who climb well, forage easily, and live quietly among human towns."],
-["Sun Bear Kin","Compact, nimble ursine demi-humans with short fur and long claws suited for tree work and tight spaces."],
-["Red Panda Folk","Small, rust-furred demi-humans with ringed tails who are agile climbers and common in hill settlements and cafes."],
-["Sloth Bear Kin","Shaggy, long-limbed ursine demi-humans with strong digging instincts who work well in earthwork and workshops."],
-["Kodiak Kin","Massive, gentle-giant bear demi-humans whose calm demeanor makes their size much less intimidating in daily life."],
-["Spectacled Kin","Mountain-dwelling bear demi-humans marked by light eye rings who handle steep trails and cool air with ease."]]],
-["Feline Demi-Humans","FELINE",[
-["Alley Catkin","Nimble, balanced feline demi-humans with twitching tails and sharp eyes who are a common sight on rooftops and city streets."],
-["Lynx Folk","Tufted-eared feline demi-humans with broad paws and quiet footsteps suited to snowy ridges and timber towns."],
-["Ocelot Kin","Spotted, sleek feline demi-humans known for agile movement and keen sight in dim corners and night shifts."],
-["Panther Kin","Dark-furred feline demi-humans who move silently and carry a composed, observant presence in everyday spaces."],
-["Serval Kin","Long-legged, tall-eared feline demi-humans built for quick leaps and wide visual awareness in open areas."],
-["Manx Folk","Bobtailed or tailless cat demi-humans with sturdy hindquarters and playful agility who live alongside humans everywhere."],
-["Caracal Kin","Sharp-featured feline demi-humans with dark ear tufts and fast reflexes who thrive in dry or breezy regions."],
-["Jaguar Kin","Stocky, muscular spotted cat demi-humans with strong grip and swimming comfort near rivers and humid valleys."],
-["Snow Leopard Kin","Thick-tailed alpine feline demi-humans with pale fur and sure footing along steep, cold rock paths."]]],
-["Reptilian & Scaled Folk","REPTILIAN",[
-["Monitor Kin","Scaled lizard folk with strong tails for balance and steady stamina who work regularly in trades, freight, and maintenance."],
-["Gecko Folk","Small-scaled, wide-eyed reptilian people with grip-friendly fingertips and quick reflexes suited for tight wiring and climbing."],
-["Iguana Kin","Crest-backed green or grey scaled folk who bask in warm sunlight and move with unhurried precision."],
-["Chameleon Kin","Color-shifting scaled folk whose skin tones subtly respond to mood, warmth, or surroundings in subtle ways."],
-["Skink Folk","Smooth, sleek-scaled reptilian people with flexible bodies who slip easily through narrow gaps and cluttered rooms."],
-["Basilisk Kin","Ridge-crested scaled folk with strong legs and sharp attention who are regular members of frontier crews and markets."],
-["Salamander Folk","Damp-skinned amphibian-reptile kin who stay cool near water, rain, and springs and dislike dry heat."],
-["Tortoise Kin","Domed-back, heavily plated folk with slow, deliberate movements and high endurance for steady labor."],
-["Varanid Kin","Tall, rugged scaled folk with flicking sensory tongues and strong jaws who live ordinary lives beside humans."]]],
-["Avian & Winged Demi-Humans","AVIAN",[
-["Hawkkin","Sharp-eyed avian demi-humans with feathered arms or wings and keen distance vision who work as scouts and couriers."],
-["Owl Folk","Quiet-moving night-active avian demi-humans with wide eyes and head rotation who prefer late shifts and dim rooms."],
-["Crowkin","Clever, observant crow demi-humans with dark plumage accents who collect shiny trinkets and solve practical problems."],
-["Falcon Folk","Sleek, fast-reacting avian demi-humans built for speed and sharp focus in open skies and high ledges."],
-["Swan Kin","Graceful, long-necked avian demi-humans with broad white or grey wings who are calm until provoked."],
-["Pigeon Folk","Plump, city-adapted bird demi-humans with iridescent neck feathers who know every shortcut in busy towns."],
-["Ravenkin","Deep-voiced, thoughtful raven demi-humans with dark feathers who fit naturally into quiet libraries, workshops, and watch posts."],
-["Heron Kin","Tall, lanky wading-bird demi-humans with long legs and patient stillness along marshes, piers, and riverbanks."],
-["Sparrow Folk","Small, lively avian demi-humans with quick movements and cheerful chatter who keep busy households energetic."]]],
-["Aquatic & Marine Folk","AQUATIC",[
-["River Otterkin","Sleek, webbed-hand demi-humans with expressive whiskers who are strong swimmers and lively workers around ports and docks."],
-["Tide Runnerkin","Gill-lined or fin-eared coastal folk who breathe comfortably underwater for stretches and trade along shorelines."],
-["Seal Folk","Smooth-skinned marine demi-humans with blubber insulation and big dark eyes who handle cold water easily."],
-["Coral Folk","Reef-toned aquatic people with mineral-textured skin ridges who thrive in warm coastal towns and tide pools."],
-["Moray Kin","Long, flexible aquatic folk with narrow frames and sharp awareness who navigate tight underwater channels effortlessly."],
-["Manta Folk","Broad-shouldered, gliding marine kin with wing-like arm flaps who move smoothly through open water."],
-["Sharkkin","Tough-skinned, fin-backed ocean demi-humans with strong senses and steady endurance in deep waters."],
-["Kelp Folk","Olive-toned coastal kin with trailing tendril hair or fins who live peacefully near bays and fishing villages."],
-["Turtle Folk","Streamlined shell-backed aquatic demi-humans who swim smoothly through waves and rest easily on warm beaches."]]],
-["Horned, Hooved & Grazing Kin","HOOFED",[
-["Stagkin","Antlered or small-horned forest demi-humans with alert ears and graceful stride who live peacefully in woodland towns."],
-["Mountain Goatkin","Sure-footed, cloven-hooved demi-humans with short horns who walk steep rock paths and ledges without flinching."],
-["Ramkin","Curled-horn demi-humans with sturdy builds and headstrong determination who are common in highland settlements."],
-["Horsekin","Long-faced, strong-legged hooved demi-humans with manes and tails built for steady endurance and long travel."],
-["Alpaca Folk","Soft-wooled, gentle hooved demi-humans with calm expressions who fit right into craft shops and quiet homes."],
-["Bison Kin","Broad-shouldered, shaggy hooved demi-humans with heavy stamina who handle tough physical work on plains and ranches."],
-["Gazelle Kin","Light, quick-stepping hooved demi-humans with slender horns and sharp alertness in open country."],
-["Donkey Folk","Patient, long-eared hooved demi-humans with dependable grit and steady pacing for daily chores."],
-["Elk Kin","Large, broad-antlered forest demi-humans with rich coats who move easily through brush and timberlands."]]],
-["Insectoid, Arachnid & Exotic Kin","INSECTOID",[
-["Mantis Kin","Sharp-focused, long-limbed insectoid kin with angled heads and fast strike speed who work with precision in daily life."],
-["Moth Folk","Soft, feathery-antennae kin with dusty wing motifs and gentle demeanor who favor lantern-lit evenings."],
-["Beetle Kin","Hard-shelled carapace folk with heavy durability and quiet strength suited to rugged tasks and workshops."],
-["Weaver Kin","Multi-limbed or fine-fingered arachnid-inspired folk who excel at intricate craft, cordwork, and spatial organization."],
-["Dragonfly Kin","Quick-eyed, iridescent-accented folk with sharp spatial awareness and fast reaction timing."],
-["Antkin","Cooperatively minded, antenna-sensing kin with high carrying strength who thrive in team logistics and shared projects."],
-["Butterfly Kin","Light-footed, brightly patterned wing-accented kin with gentle social warmth in everyday community spaces."],
-["Scorpion Kin","Armored-tail or pincer-accented desert kin with cautious habits and steady composure in tense moments."],
-["Cricket Folk","Spring-legged, sound-attuned kin who hop cleanly over obstacles and notice subtle acoustic shifts."]]],
-["Off-World, Astral & Alien Regulars","OFF-WORLD",[
-["Velari","Tall, pale-skinned off-worlders with subtle bioluminescent veins who live and work alongside humans like any other neighbors."],
-["Kaelith","Quiet, four-eyed or dual-pupil aliens with calm voices who blend into city cafes, clinics, and workshops."],
-["Zorath","Grey-toned, slender off-worlders with faint telepathic empathy cues who read emotional tone without reading minds."],
-["Nyxari","Star-freckled, night-adapted aliens with cool skin tones who prefer low light and late-night routines."],
-["Tovak","Dense-boned, low-gravity-adapted aliens with steady posture who take everyday human life in stride."],
-["Solarix","Warm-toned off-worlders whose skin shifts slightly in bright sun and who favor open courtyards and daytime work."],
-["Myrren","Soft-spoken, cartilage-eared aliens with gentle mannerisms who fit easily into everyday civilian life."],
-["Vespera","Silver-haired, high-focus off-worlders known for careful habits and calm routine in busy districts."],
-["Orinai","Flexible, slightly elongated off-worlders with curious eyes who live as regular citizens, students, and workers."]]],
-["Elemental, Fungal & Folkloric Humanoids","ELEMENTAL",[
-["Mycel Folk","Spore-cap and moss-draped fungal humanoids from damp woods who live quietly among humans and tend gardens."],
-["Stoneborn","Mineral-veined, heavy-set earthen folk whose skin resembles weathered rock and who handle physical labor effortlessly."],
-["Emberkin","Warm-skinned, ash-marked folk who carry natural body heat and feel right at home near hearths and forges."],
-["Frostkin","Cool-toned, rime-touched folk who stay comfortable in chilly drafts and winter weather without extra layers."],
-["Briar Folk","Bark-textured, leaf-crowned woodland humanoids who move calmly and belong naturally in rural and forest towns."],
-["Mistborn","Pale, vapor-light humanoids with soft edges and quiet steps who drift smoothly through foggy streets."],
-["Gnomish Kin","Small-statured, tinker-minded folk with big curiosity and nimble hands who live side by side with taller neighbors."],
-["Sylph Kin","Light-framed, breeze-swift folk with keen balance and airy movement across open spaces."],
-["Cinderling","Charcoal-toned, ember-eyed folk with calm patience who work steadily in smithies, bakeries, and everyday jobs."]]],
-["Rodent & Burrower Kin","RODENT",[
-["Field Mousekin","Small, round-eared folk with quick hands and tidy habits who keep pantries, post offices, and clock shops running."],
-["Hamster Folk","Cheek-pouched, cozy-minded kin who stash snacks everywhere and are happiest in warm kitchens and busy bakeries."],
-["Squirrelkin","Bushy-tailed, acrobatic folk who leap between rooftops and treetops and run most of the town's deliveries on foot."],
-["Beaverkin","Broad-tailed, strong-toothed builders who organize repairs on bridges, docks, and canal walls."],
-["Hedgehog Kin","Spine-crested, soft-bellied folk who curl up when startled and are known for patient, careful work."],
-["Molekin","Velvet-furred, digging-handed folk with poor sight and excellent touch who work tunnels, cellars, and subway lines."],
-["Harekin","Long-eared, fast-footed folk with powerful legs who race couriers and spot trouble far down the road."],
-["Capybara Folk","Placid, water-loving kin whose calm presence draws company wherever they sit, usually near a bathhouse or riverbank."],
-["Porcupine Kin","Quill-crowned folk who keep a polite distance, favor quiet trades, and are fiercely loyal friends."]]],
-["Primate & Arboreal Folk","PRIMATE",[
-["Lemurkin","Ring-tailed, wide-eyed folk with sun-seeking habits who lead lively morning markets and open-air classes."],
-["Gibbon Kin","Long-armed, swinging folk with far-carrying voices who work rigging, scaffolds, and high repairs."],
-["Macaque Folk","Clever, sociable kin with nimble hands who run market stalls and keep neighborhood gossip flowing."],
-["Capuchin Kin","Small, tool-handy folk with expressive faces who fix gadgets and entertain at street corners."],
-["Orangutan Folk","Shaggy, russet-haired kin with deliberate movements who are thoughtful teachers, carpenters, and gardeners."],
-["Marmoset Kin","Tiny, tufted-eared folk with big appetites for conversation who thrive in cafes and crowded apartments."],
-["Colobus Kin","Black-and-white-furred, long-tailed folk who move gracefully through tall canopies and tall buildings alike."],
-["Mandrill Kin","Boldly colored, sturdy folk with proud posture who are popular performers, guides, and festival organizers."],
-["Baboon Kin","Practical, strong-jawed kin who work in tight crews, handle heavy errands, and look out for their own."]]],
-["Abyssal & Deep-Sea Folk","ABYSSAL",[
-["Anglerkin","Dim-light folk with a soft glowing lure above the brow who run lantern shops and night ferries."],
-["Lanternfin","Faintly glowing, silver-finned kin who light harbor walkways and guide small boats at dusk."],
-["Octopus Folk","Soft-bodied, multi-armed kin who handle many tasks at once and solve puzzles with patient curiosity."],
-["Jellyfolk","Translucent, drifting kin with pulsing bell caps who move gently through tide pools and quiet canals."],
-["Nautilus Kin","Spiral-shelled, slow-moving folk with calm minds who prefer deep rooms and long, careful study."],
-["Squidkin","Streamlined, quick-changing kin with large eyes who work as couriers and sorters in deep-water ports."],
-["Vipertooth Kin","Long-fanged, dark-scaled folk with a gentle manner who keep late-night diners and night markets."],
-["Urchin Kin","Spine-covered, round-bodied folk who tend tide-pool gardens and stay out of crowded corners."],
-["Siphon Folk","Tube-gilled, pressure-hardy kin who maintain pumps, pipes, and underwater utilities."]]],
-["Mythic & Draconic Kin","MYTHIC",[
-["Drakeling","Small-horned, scaled folk with ember-warm breath who work ovens, kilns, and lantern shops."],
-["Wyvernkin","Two-legged, wing-armed folk with strong shoulders who haul cargo and patrol mountain passes."],
-["Griffonkin","Feathered-crest, lion-tailed folk with eagle-keen eyes who work as survey crews and cliff guides."],
-["Sphinx Kin","Riddle-loving, composed folk who run libraries, puzzle shops, and quiet courts of arbitration."],
-["Taurkin","Broad-horned, heavy-shouldered folk who are steady builders, bakers, and festival drummers."],
-["Centaur Folk","Four-legged, long-striding folk who carry loads, deliver messages, and run wide-road trade routes."],
-["Satyr Kin","Goat-legged, curly-horned folk with lively tunes who play in taverns and open-air markets."],
-["Nagakin","Serpent-tailed folk with calm voices and graceful balance who tend temples and riverside gardens."],
-["Chimera Kin","Mixed-feature folk with a lion mane, goat horn, and snake-tipped tail who fit in anywhere and enjoy being unpredictable."]]],
-["Botanical & Bloom Folk","BOTANICAL",[
-["Bloomkin","Petal-crowned folk who flower with the seasons and run gardens, florists, and rooftop greenhouses."],
-["Willowfolk","Slender, trailing-haired folk who sway in the breeze and work as quiet riverside storytellers."],
-["Cactus Kin","Spined, thick-skinned folk who need little water and thrive in dry towns and sunny market squares."],
-["Lotus Kin","Pond-dwelling folk with broad leaf collars who rest on calm water and tend bathhouses and tea rooms."],
-["Ivy Kin","Climbing, vine-haired folk who decorate walls and balconies and are always growing somewhere new."],
-["Reed Folk","Hollow-stemmed, wind-whistling kin who make music and baskets along marsh paths."],
-["Mossback Kin","Soft, green-furred folk with slow, steady habits who tend cellars, wells, and shaded courtyards."],
-["Pollen Kin","Dust-gold, friendly-buzzing folk who organize orchards, hives, and spring festivals."],
-["Sapling Folk","Young-looking, bark-skinned kin who grow a little each year and love teaching and gardening."]]],
-["Crystalline & Spirit-Touched Kin","CRYSTALLINE",[
-["Prism Kin","Faceted-skinned folk who scatter light into small rainbows and work as glaziers and lamp makers."],
-["Geodekin","Rough-shelled, crystal-hearted folk who crack open into sparkling hollows when delighted."],
-["Glasswing Kin","Transparent-winged, delicate folk who move lightly and craft thin glass and fine instruments."],
-["Wispkin","Soft-glowing, floating-footed folk who drift through twilight streets and light the way home."],
-["Echo Folk","Resonant-voiced kin who repeat soft sounds and work as musicians, guides, and acoustic engineers."],
-["Hollowkin","Mask-faced, quiet folk with an open, empty gaze who keep secrets well and work as archivists."],
-["Shadekin","Dusk-toned folk with soft, shifting outlines who prefer shaded streets and late-evening work."],
-["Lumen Kin","Gently radiant, warm-lit folk who brighten dim rooms and are popular in hospitals and nurseries."],
-["Dusk Folk","Twilight-eyed, violet-skinned kin who live in the in-between hours and run evening shops and cafes."]]]
-];
+const RM=()=>document.body.classList.contains("rm");
+const DIRECTORY=window.PARTS.map(d=>[d[0],d[1],d[3].map(s=>[s[0],s[2]])]);
 
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const N=DIRECTORY.length,all=DIRECTORY.flatMap(([c,s,m],ci)=>m.map(([name,desc,tag=TAG])=>({ci,cat:c,name,desc,tag})));
@@ -387,7 +297,7 @@ function scene(ci,uid){
 // starfield
 (()=>{const c=$("#stars"),g=c.getContext("2d");let W,H,S=[];
   const sz=()=>{W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(280,W*H/5500|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6,s:.4+Math.random()*1.2}))};
-  const f=t=>{g.clearRect(0,0,W,H);g.fillStyle="#cfe3ff";for(const s of S){g.globalAlpha=.3+.7*Math.abs(Math.sin(t/1000*s.s+s.p));g.fillRect(s.x+mx*s.r*16,s.y+my*s.r*10,s.r,s.r)}requestAnimationFrame(f)};
+  const f=t=>{g.clearRect(0,0,W,H);g.fillStyle="#cfe3ff";for(const s of S){g.globalAlpha=.3+.7*Math.abs(Math.sin((RM()?0:t)/1000*s.s+s.p));g.fillRect(s.x+mx*s.r*16,s.y+my*s.r*10,s.r,s.r)}requestAnimationFrame(f)};
   sz();addEventListener("resize",sz);requestAnimationFrame(f)})();
 
 // division carousel
@@ -412,33 +322,113 @@ $("#prev").onclick=()=>{auto=false;go(cur-1)};$("#next").onclick=()=>{auto=false
 stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){auto=false;go(cur-1)}if(e.key==="ArrowRight"){auto=false;go(cur+1)}if(e.key==="Enter")openCat(cur)});
 $("#capGo").onclick=()=>openCat(cur);
 addEventListener("resize",layout);layout();
-setInterval(()=>{if(auto&&!document.hidden)go(cur+1)},6500);
+setInterval(()=>{if(auto&&!document.hidden&&!RM())go(cur+1)},6500);
 
 // registry
-const dir=$("#dir"),q=$("#q"),sel=$("#sel"),open=new Set([0]);
+const SP=window.PARTS.flatMap((d,ci)=>d[3].map(s=>{const x={ci,cat:d[0],kind:d[2],name:s[0],ref:s[1],sum:s[2],life:s[3],look:s[4],temper:s[5],strong:s[6],quirk:s[7],note:s[8],tag:TAG};x.hay=[x.name,x.sum,x.cat,x.life,x.look,x.temper,x.strong,x.quirk,x.note,x.ref].join(" ").toLowerCase();return x}));
+const dir=$("#dir"),q=$("#q"),sel=$("#sel"),kindSel=$("#kind"),drawer=$("#drawer"),scrim=$("#scrim"),open=new Set([0]);
+const KINDS=[...new Set(window.PARTS.map(d=>d[2]))];
 sel.innerHTML+=DIRECTORY.map(([c],i)=>`<option value="${i}">${esc(c)}</option>`).join("");
-const sim=m=>{const g=all.filter(x=>x.ci===m.ci),i=g.indexOf(m);return[1,2,3].map(k=>g[(i+k)%g.length]).map(x=>`<button class="chip" data-sp="${esc(x.name)}">${esc(x.name)}</button>`).join("")};
-function sheet(name){const m=all.find(x=>x.name===name);
-  $("#sheet").innerHTML=`<div class="ban">${scene(m.ci,"m")}</div><div class="sh"><span class="tag">${esc(m.tag)}</span><h2>${esc(m.name)}</h2><p>${esc(m.desc)}</p><dl><dt>Classification</dt><dd>${esc(m.tag)}</dd><dt>Division</dt><dd>${esc(m.cat)}</dd><dt>Standing</dt><dd>Everyday resident alongside humans</dd></dl><div class="sim"><span>Related species</span>${sim(m)}</div><button class="close" onclick="dlg.close()">Close</button></div>`;
-  $("#dlg").scrollTop=0;$("#dlg").open||$("#dlg").showModal()}
-const dlg=$("#dlg");dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-function render(first){
-  const t=q.value.trim().toLowerCase(),f=sel.value,searching=t||f;let shown=0;const counts=Array(N).fill(0);
-  dir.innerHTML=DIRECTORY.map(([c,s,m],ci)=>{
-    if(f&&+f!==ci)return"";
-    const ms=all.filter(x=>x.ci===ci&&(!t||(x.name+x.desc+x.cat).toLowerCase().includes(t)));counts[ci]=ms.length;
-    if(!ms.length)return"";shown+=ms.length;const o=searching||open.has(ci);
-    return`<section class="cat${o?" open":""}" data-i="${ci}" id="c${ci}" style="--c:${first?ci:0}"><button aria-expanded="${o}"><span class="thumb">${scene(ci,"t"+ci)}</span><span class="num">${String(ci+1).padStart(2,"0")}</span><span class="nm">${esc(c)}</span><span class="ct">${ms.length} species</span><span class="chev"></span></button><div class="bd"><div><div class="ls">${ms.map((x,i)=>`<button class="sp" style="--i:${i}" data-sp="${esc(x.name)}"><span class="sn">${esc(x.name)}</span><span class="sd">${esc(x.desc)}</span><span class="tag">${esc(x.tag)}</span></button>`).join("")}</div></div></div></section>`}).join("");
-  $("#none").hidden=shown>0;$("#sum").textContent=`${shown} of ${all.length} species across ${DIRECTORY.length} divisions`;
-  panels.forEach((p,i)=>p.classList.toggle("dim",!!t&&!counts[i]));
+kindSel.innerHTML+=KINDS.map(k=>`<option>${esc(k)}</option>`).join("");
+const refTitle=x=>(REFS[x.ref]&&REFS[x.ref].p)||x.ref;
+const wiki=x=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(refTitle(x).replace(/ /g,"_")).replace(/%28/g,"(").replace(/%29/g,")").replace(/%27/g,"'");
+const clean=u=>u&&u.replace(/\?.*$/,"");
+let view="list",vis=[],curSp=null,lastFocus=null,fbId=0,toastT;
+const hl=(s,t)=>{s=esc(s);if(!t)return s;return s.replace(new RegExp("("+esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")};
+window.imgFail=(el,ci)=>{const p=el.parentNode;p.classList.add("fb");p.innerHTML=scene(ci,"fb"+ci+"x"+(++fbId))+'<span class="fbn">Reference image unavailable</span>'};
+const img=(x,size)=>{const r=REFS[x.ref],u=r&&clean(size==="t"?(r.t||r.m):r.m);
+  if(!u)return scene(x.ci,"nf"+x.ci+"x"+(++fbId))+'<span class="fbn">No reference image</span>';
+  return`<img loading="${size==="t"?"lazy":"eager"}" decoding="async" referrerpolicy="no-referrer" alt="Reference photo: ${esc(refTitle(x))}" src="${u}" onload="this.classList.add('ok');this.parentNode.classList.add('ldd')" onerror="imgFail(this,${x.ci})">`};
+const imgWrap=(x,size,cls)=>`<div class="${cls}${REFS[x.ref]&&REFS[x.ref].m?"":" fb"}">${img(x,size)}</div>`;
+const rf=x=>`<a class="rf" href="${wiki(x)}" target="_blank" rel="noopener noreferrer" title="${esc(x.kind)}: ${esc(refTitle(x))}">Reference</a>`;
+const row=(x,i,t)=>`<div class="sp" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}"><span class="sn">${hl(x.name,t)}</span><span class="sd">${hl(x.sum,t)}</span><span class="tag">${TAG}</span>${rf(x)}</div>`;
+const card=(x,i,t)=>`<div class="cd" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}">${imgWrap(x,"t","ci")}<div class="cb"><h4>${hl(x.name,t)}</h4><p>${hl(x.sum,t)}</p><div class="cf"><span class="tag">${TAG}</span>${rf(x)}</div></div></div>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+function status(t,f,k){
+  const chips=[];if(t)chips.push(`<button class="fc" data-clear="q">Search: ${esc(t)} &times;</button>`);
+  if(f)chips.push(`<button class="fc" data-clear="sel">${esc(DIRECTORY[+f][1])} &times;</button>`);
+  if(k)chips.push(`<button class="fc" data-clear="kind">${esc(k)} &times;</button>`);
+  const nd=new Set(vis.map(x=>x.ci)).size;
+  $("#status").innerHTML=`<span><b>${vis.length}</b> of ${SP.length} species in <b>${nd}</b> division${nd===1?"":"s"}</span>${chips.join("")}${chips.length?'<button class="fc rs" data-clear="all">Reset</button>':""}`;
+  $("#clr").hidden=!q.value}
+function render(o={}){
+  const t=q.value.trim(),tl=t.toLowerCase(),f=sel.value,k=kindSel.value,act=!!(tl||f||k);vis=[];const counts=Array(N).fill(0);
+  dir.className=o.anim?"anim":"";
+  dir.innerHTML=DIRECTORY.map(([c],ci)=>{
+    if(f&&+f!==ci)return"";const d=window.PARTS[ci];if(k&&d[2]!==k)return"";
+    const ms=SP.filter(x=>x.ci===ci&&(!tl||x.hay.includes(tl)));counts[ci]=ms.length;if(!ms.length)return"";
+    vis.push(...ms);if(o.auto&&act)open.add(ci);const op=open.has(ci);
+    return`<section class="cat${op?" open":""}" data-i="${ci}" id="c${ci}" style="--c:${ci}"><button class="ch" aria-expanded="${op}" aria-controls="b${ci}"><span class="thumb">${scene(ci,"t"+ci)}</span><span class="num">${String(ci+1).padStart(2,"0")}</span><span class="nm">${esc(c)}</span><span class="ct">${act?ms.length+" of "+d[3].length:ms.length} species</span><span class="chev"></span></button><div class="bd" id="b${ci}"><div><div class="${view==="list"?"ls":"gr"}">${ms.map((x,i)=>view==="list"?row(x,i,t):card(x,i,t)).join("")}</div></div></div></section>`}).join("");
+  dir.hidden=!vis.length;$("#none").hidden=vis.length>0;
+  if(!vis.length)$("#noneMsg").textContent=t?`No species match "${t}".`:"No species match these filters.";
+  dir.querySelectorAll("img").forEach(i=>{if(i.complete&&i.naturalWidth){i.classList.add("ok");i.parentNode.classList.add("ldd")}});
+  status(t,f,k);panels.forEach((p,i)=>p.classList.toggle("dim",act&&!counts[i]));
 }
-function openCat(i){q.value="";sel.value="";open.add(i);render();$("#c"+i).scrollIntoView({behavior:"smooth",block:"start"})}
+// dossier drawer
+const SEC=[["Everyday life among humans","life"],["Physical traits","look"],["Temperament and social habits","temper"],["Practical strengths","strong"],["Everyday quirks and drawbacks","quirk"],["A.R.A. FLARE notes","note"]];
+const relIdx=x=>{const g=SP.filter(s=>s.ci===x.ci),i=g.indexOf(x);return[1,2,3].map(k=>g[(i+k)%g.length])};
+function dossier(x){
+  const list=vis.includes(x)?vis:SP,pos=list.indexOf(x)+1;
+  return`<div class="dh"><div class="dn"><button class="nv" data-nav="-1" aria-label="Previous species">&#8249;</button><span>${pos} of ${list.length}</span><button class="nv" data-nav="1" aria-label="Next species">&#8250;</button></div><button class="btn" data-close>Close</button></div>
+${imgWrap(x,"m","dimg")}<div class="dcap"><span>${esc(x.kind)}: ${esc(refTitle(x))}</span><a href="${wiki(x)}" target="_blank" rel="noopener noreferrer">Read on Wikipedia</a></div>
+<div class="db"><span class="tag">${TAG}</span><h2>${esc(x.name)}</h2><p class="lead">${esc(x.sum)}</p>
+<dl class="meta"><dt>Division</dt><dd>${esc(x.cat)}</dd><dt>Classification</dt><dd>${TAG}</dd><dt>Standing</dt><dd>Everyday resident alongside humans</dd></dl>
+${SEC.map(([h,key],i)=>`<section class="ds${key==="note"?" fl":""}" style="--k:${i}"><h3>${h}</h3><p>${esc(x[key])}</p></section>`).join("")}
+<div class="sim"><span>Related species</span>${relIdx(x).map(r=>`<button class="chip" data-sp="${esc(r.name)}">${esc(r.name)}</button>`).join("")}</div>
+<div class="acts"><button class="btn" data-copy>Copy entry</button><button class="btn" data-link>Copy link</button><a class="btn" href="${wiki(x)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Reference article</a></div></div>`}
+const inert=v=>["hero","reg"].forEach(i=>{const e=document.getElementById(i);if(e)e.inert=v});
+function openSp(name,swap){const x=SP.find(s=>s.name===name);if(!x)return;curSp=x;
+  if(!drawer.classList.contains("on"))lastFocus=document.activeElement;
+  drawer.innerHTML=dossier(x);drawer.scrollTop=0;drawer.classList.toggle("sw",!!swap);
+  drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");inert(true);
+  drawer.querySelectorAll("img").forEach(i=>{if(i.complete&&i.naturalWidth){i.classList.add("ok");i.parentNode.classList.add("ldd")}});
+  try{history.replaceState(null,"","#species="+encodeURIComponent(x.name))}catch(e){}
+  setTimeout(()=>{const b=drawer.querySelector("[data-close]");b&&b.focus({preventScroll:true})},50)}
+function closeSp(){if(!drawer.classList.contains("on"))return;drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");inert(false);curSp=null;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+function step(d){const list=vis.includes(curSp)?vis:SP;openSp(list[(list.indexOf(curSp)+d+list.length)%list.length].name,true)}
+function entryText(x){return`${x.name} (${TAG})\nDivision: ${x.cat}\n\n${x.sum}\n\n${SEC.map(([h,k])=>h+": "+x[k]).join("\n")}\n\nReference: ${wiki(x)}`}
+function copy(text,msg){
+  const done=()=>toast(msg),fb=()=>{const a=document.createElement("textarea");a.value=text;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(done,fb):fb()}
+// motion preference
+const rmBtn=$("#rm");
+function setRM(on,silent){document.body.classList.toggle("rm",on);document.body.classList.toggle("rm-off",!on);rmBtn.setAttribute("aria-pressed",on);rmBtn.textContent="Reduced motion: "+(on?"on":"off");try{localStorage.setItem("rm",on?"1":"0")}catch(e){}if(!silent)toast(on?"Reduced motion on":"Reduced motion off")}
+let storedRM=null;try{storedRM=localStorage.getItem("rm")}catch(e){}
+setRM(storedRM===null?matchMedia("(prefers-reduced-motion: reduce)").matches:storedRM==="1",true);
+// events
+function toggleCat(c){const i=+c.dataset.i,b=c.querySelector(".ch"),o=!open.has(i);o?open.add(i):open.delete(i);c.classList.toggle("open",o);b.setAttribute("aria-expanded",o);
+  if(o){c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),900)}go(i)}
+function openCat(i){q.value="";sel.value="";kindSel.value="";open.add(i);render();const c=$("#c"+i);c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),900);c.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})}
+function reset(msg){q.value="";sel.value="";kindSel.value="";render({anim:true});if(msg)toast("Filters reset")}
 document.addEventListener("click",e=>{
-  const s=e.target.closest("[data-sp]");if(s)return sheet(s.dataset.sp);
-  const h=e.target.closest(".cat>button");
-  if(h&&!(q.value||sel.value)){const c=h.parentNode,i=+c.dataset.i;c.classList.toggle("open");h.setAttribute("aria-expanded",open.has(i)?"false":"true");open.has(i)?open.delete(i):open.add(i);go(i)}
+  const t=e.target;
+  if(t.closest("a.rf"))return;
+  if(t.closest("[data-close]")||t===scrim)return closeSp();
+  const nv=t.closest("[data-nav]");if(nv)return step(+nv.dataset.nav);
+  if(t.closest("[data-copy]"))return copy(entryText(curSp),"Copied "+curSp.name+" entry");
+  if(t.closest("[data-link]"))return copy(location.href.split("#")[0]+"#species="+encodeURIComponent(curSp.name),"Copied link to "+curSp.name);
+  const s=t.closest("[data-sp]");if(s)return openSp(s.dataset.sp,drawer.classList.contains("on"));
+  const v=t.closest("[data-view]");if(v){view=v.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b===v));render({anim:true});return toast(view==="cards"?"Cards view":"List view")}
+  const c=t.closest("[data-clear]");if(c){const w=c.dataset.clear;if(w==="all")return reset(true);({q:()=>q.value="",sel:()=>sel.value="",kind:()=>kindSel.value=""})[w]();return render({anim:true,auto:true})}
+  if(t.closest("#clr")){q.value="";q.focus();return render({anim:true})}
+  if(t.closest("#reset"))return reset(true);
+  if(t.closest("#expAll")){document.querySelectorAll(".cat").forEach(c=>{open.add(+c.dataset.i);c.classList.add("open");c.querySelector(".ch").setAttribute("aria-expanded",true)});return toast("Expanded all divisions")}
+  if(t.closest("#colAll")){open.clear();document.querySelectorAll(".cat").forEach(c=>{c.classList.remove("open");c.querySelector(".ch").setAttribute("aria-expanded",false)});return toast("Collapsed all divisions")}
+  if(t.closest("#rm"))return setRM(!document.body.classList.contains("rm"));
+  const h=t.closest(".ch");if(h)toggleCat(h.parentNode)
 });
-q.oninput=sel.onchange=()=>render(false);render(true);
+document.addEventListener("keydown",e=>{
+  const on=drawer.classList.contains("on");
+  if(e.key==="Escape"){if(on)return closeSp();if(document.activeElement===q&&q.value){q.value="";render({anim:true})}return}
+  if(on&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();return step(e.key==="ArrowRight"?1:-1)}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".sp,.cd")){e.preventDefault();return openSp(e.target.dataset.sp)}
+  if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!on){e.preventDefault();q.focus();q.scrollIntoView({block:"center"})}
+});
+q.addEventListener("input",()=>render({auto:true}));sel.onchange=kindSel.onchange=()=>render({anim:true,auto:true});
+render({anim:true});
+const m=location.hash.match(/species=([^&]+)/);if(m)setTimeout(()=>openSp(decodeURIComponent(m[1])),300);
 </script>
 </body>
 </html>
