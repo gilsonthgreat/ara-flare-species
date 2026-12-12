@@ -156,6 +156,25 @@ background:radial-gradient(ellipse 82% 72% at 50% 46%,transparent 54%,rgba(0,0,0
 @keyframes setb{from{transform:translate3d(0,-16px,0) scale(1.5)}}
 @keyframes sets{from{transform:translate3d(0,22px,0) scale(1.08)}}
 @keyframes setf{from{transform:translate3d(0,8px,0)}}
+/* rarity */
+.r-Common{--rc:#9aa7b8}.r-Uncommon{--rc:#6fd39a}.r-Rare{--rc:#5aa9ff}.r-Epic{--rc:#b58cff}.r-Legendary{--rc:#ffc15a}
+.rar{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-color:color-mix(in srgb,var(--rc) 55%,transparent);padding:0 8px;flex:none;white-space:nowrap;background:rgba(2,4,10,.55)}
+.r-Legendary .rar,.rar.r-Legendary{box-shadow:0 0 12px -2px var(--rc)}
+.rtx{color:var(--rc)}
+.cd{position:relative;border-top:2px solid var(--rc)}
+.cd>.rar{position:absolute;top:10px;left:8px;z-index:8}
+.sp{box-shadow:inset 2px 0 0 transparent}
+.sp:hover{box-shadow:inset 2px 0 var(--rc)}
+.sd{min-width:0}
+.lgd{display:flex;gap:6px;flex-wrap:wrap}
+.lg{font:inherit;font-size:12px;font-weight:300;letter-spacing:.06em;color:var(--rc);background:rgba(2,4,10,.5);border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);padding:3px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .25s,border-color .25s,transform .12s}
+.lg i{width:6px;height:6px;border-radius:50%;background:var(--rc);display:block}
+.lg b{font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums}
+.lg:hover{background:color-mix(in srgb,var(--rc) 14%,transparent);border-color:var(--rc)}
+.lg:active{transform:scale(.96)}
+.lg[aria-pressed=true]{background:color-mix(in srgb,var(--rc) 20%,transparent);border-color:var(--rc);color:#fff}
+.lg:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.db .rar{margin-left:6px;vertical-align:1px}
 /* dossier drawer */
 #scrim{position:fixed;inset:0;background:rgba(0,2,8,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s var(--ease);z-index:60}
 #scrim.on{opacity:1;pointer-events:auto}
@@ -191,7 +210,7 @@ background:radial-gradient(ellipse 82% 72% at 50% 46%,transparent 54%,rgba(0,0,0
 .ff circle{animation:fl 5s ease-in-out infinite alternate}
 .ff circle:nth-child(2n){animation-duration:7s;animation-delay:-2s}.ff circle:nth-child(3n){animation-duration:4s;animation-delay:-1s}
 @keyframes fl{to{transform:translate(5px,-9px);opacity:.3}}
-@media(max-width:700px){.hero{height:740px;--wy:452px;--pw:112px;--ph:196px}.planet{top:-190px;width:290px;height:290px;margin-left:-145px;background-size:cover}.planet::before{background-size:580px 290px}.logo{top:110px}.stage{top:206px;height:290px}.panel{top:56px}.nb{top:206px;height:290px;width:38px}.cap{top:540px}.sd,.sp .tag{display:none}.sn{flex:1}.meta{grid-template-columns:100px 1fr}.db{padding:18px 18px 26px}.dcap{padding:8px 18px}}
+@media(max-width:700px){.hero{height:740px;--wy:452px;--pw:112px;--ph:196px}.planet{top:-190px;width:290px;height:290px;margin-left:-145px;background-size:cover}.planet::before{background-size:580px 290px}.logo{top:110px}.stage{top:206px;height:290px}.panel{top:56px}.nb{top:206px;height:290px;width:38px}.cap{top:540px}.sd,.sp .tag{display:none}.sp .rar{margin-left:auto}.sn{flex:1}.meta{grid-template-columns:100px 1fr}.db{padding:18px 18px 26px}.dcap{padding:8px 18px}}
 body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 body.rm .planet::before{animation:none}
 @media(prefers-reduced-motion:reduce){body:not(.rm-off) *,body:not(.rm-off) *::before,body:not(.rm-off) *::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
@@ -229,6 +248,8 @@ body.rm .planet::before{animation:none}
 <div class="sbox"><input id="q" type="search" placeholder="Search species, traits or divisions  ( / )" aria-label="Search species" autocomplete="off"><button class="x" id="clr" hidden aria-label="Clear search">&times;</button></div>
 <select id="sel" aria-label="Filter by division"><option value="">All divisions</option></select>
 <select id="kind" aria-label="Filter by reference type"><option value="">All reference types</option></select>
+<select id="rar" aria-label="Filter by rarity"><option value="">All rarities</option></select>
+<select id="ord" aria-label="Sort order"><option value="">Registry order</option><option value="hi">Rarity, high to low</option><option value="lo">Rarity, low to high</option><option value="az">A to Z</option></select>
 </div>
 <div class="tr">
 <div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="true">List</button><button data-view="cards" aria-pressed="false">Cards</button></div>
@@ -236,6 +257,7 @@ body.rm .planet::before{animation:none}
 <button class="tb" id="colAll">Collapse all</button>
 <button class="tb" id="rm" aria-pressed="false">Reduced motion: off</button>
 </div>
+<div class="lgd" id="legend" role="group" aria-label="Rarity filter"></div>
 <div class="stt" id="status" aria-live="polite"></div>
 </div>
 <div id="dir" class="anim"></div>
@@ -250,6 +272,7 @@ body.rm .planet::before{animation:none}
 <script src="data/species-b.js"></script>
 <script src="data/species-c.js"></script>
 <script src="data/refs.js"></script>
+<script src="data/rarity.js"></script>
 <script>
 // Species content lives in data/species-a.js, species-b.js and species-c.js
 const TAG="A.R.A. FLARE";
@@ -343,11 +366,14 @@ addEventListener("resize",layout);layout();
 setInterval(()=>{if(auto&&!document.hidden&&!RM())go(cur+1)},6500);
 
 // registry
-const SP=window.PARTS.flatMap((d,ci)=>d[3].map(s=>{const x={ci,cat:d[0],kind:d[2],name:s[0],ref:s[1],sum:s[2],life:s[3],look:s[4],temper:s[5],strong:s[6],quirk:s[7],note:s[8],tag:TAG};x.hay=[x.name,x.sum,x.cat,x.life,x.look,x.temper,x.strong,x.quirk,x.note,x.ref].join(" ").toLowerCase();return x}));
-const dir=$("#dir"),q=$("#q"),sel=$("#sel"),kindSel=$("#kind"),drawer=$("#drawer"),scrim=$("#scrim"),open=new Set([0]);
+const SP=window.PARTS.flatMap((d,ci)=>d[3].map(s=>{const x={ci,cat:d[0],kind:d[2],name:s[0],ref:s[1],sum:s[2],life:s[3],look:s[4],temper:s[5],strong:s[6],quirk:s[7],note:s[8],tag:TAG,rar:(window.RARITY||{})[s[0]]||"Common"};x.hay=[x.rar,x.name,x.sum,x.cat,x.life,x.look,x.temper,x.strong,x.quirk,x.note,x.ref].join(" ").toLowerCase();return x}));
+const dir=$("#dir"),q=$("#q"),sel=$("#sel"),kindSel=$("#kind"),rarSel=$("#rar"),ordSel=$("#ord"),drawer=$("#drawer"),scrim=$("#scrim"),open=new Set([0]);
 const KINDS=[...new Set(window.PARTS.map(d=>d[2]))];
 sel.innerHTML+=DIRECTORY.map(([c],i)=>`<option value="${i}">${esc(c)}</option>`).join("");
 kindSel.innerHTML+=KINDS.map(k=>`<option>${esc(k)}</option>`).join("");
+const TIERS=window.TIERS,TIERN=TIERS.map(t=>t[0]),tierDesc=n=>(TIERS.find(t=>t[0]===n)||[])[1]||"";
+rarSel.innerHTML+=TIERN.map(n=>`<option>${n}</option>`).join("");
+const rarB=x=>`<span class="rar r-${x.rar}">${x.rar}</span>`;
 const refTitle=x=>(REFS[x.ref]&&REFS[x.ref].p)||x.ref;
 const wiki=x=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(refTitle(x).replace(/ /g,"_")).replace(/%28/g,"(").replace(/%29/g,")").replace(/%27/g,"'");
 const clean=u=>u&&u.replace(/\?.*$/,"");
@@ -370,28 +396,31 @@ document.addEventListener("pointermove",e=>{if(RM())return;const p=e.target.clos
   p.style.setProperty("--px",((e.clientX-r.left)/r.width-.5).toFixed(3));p.style.setProperty("--py",((e.clientY-r.top)/r.height-.5).toFixed(3))});
 document.addEventListener("pointerout",e=>{const p=e.target.closest&&e.target.closest(".ph");if(p&&!p.contains(e.relatedTarget)){p.style.setProperty("--px",0);p.style.setProperty("--py",0)}});
 const rf=x=>`<a class="rf" href="${wiki(x)}" target="_blank" rel="noopener noreferrer" title="${esc(x.kind)}: ${esc(refTitle(x))}">Reference</a>`;
-const row=(x,i,t)=>`<div class="sp" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}"><span class="sn">${hl(x.name,t)}</span><span class="sd">${hl(x.sum,t)}</span><span class="tag">${TAG}</span>${rf(x)}</div>`;
-const card=(x,i,t)=>`<div class="cd" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}">${imgWrap(x,"t","ci")}<div class="cb"><h4>${hl(x.name,t)}</h4><p>${hl(x.sum,t)}</p><div class="cf"><span class="tag">${TAG}</span>${rf(x)}</div></div></div>`;
+const row=(x,i,t)=>`<div class="sp r-${x.rar}" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}"><span class="sn">${hl(x.name,t)}</span><span class="sd">${hl(x.sum,t)}</span>${rarB(x)}<span class="tag">${TAG}</span>${rf(x)}</div>`;
+const card=(x,i,t)=>`<div class="cd r-${x.rar}" role="button" tabindex="0" style="--i:${i}" data-sp="${esc(x.name)}">${imgWrap(x,"t","ci")}${rarB(x)}<div class="cb"><h4>${hl(x.name,t)}</h4><p>${hl(x.sum,t)}</p><div class="cf"><span class="tag">${TAG}</span>${rf(x)}</div></div></div>`;
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
-function status(t,f,k){
+function status(t,f,k,r){
   const chips=[];if(t)chips.push(`<button class="fc" data-clear="q">Search: ${esc(t)} &times;</button>`);
   if(f)chips.push(`<button class="fc" data-clear="sel">${esc(DIRECTORY[+f][1])} &times;</button>`);
   if(k)chips.push(`<button class="fc" data-clear="kind">${esc(k)} &times;</button>`);
+  if(r)chips.push(`<button class="fc" data-clear="rar">${esc(r)} &times;</button>`);
   const nd=new Set(vis.map(x=>x.ci)).size;
   $("#status").innerHTML=`<span><b>${vis.length}</b> of ${SP.length} species in <b>${nd}</b> division${nd===1?"":"s"}</span>${chips.join("")}${chips.length?'<button class="fc rs" data-clear="all">Reset</button>':""}`;
   $("#clr").hidden=!q.value}
+function legend(tl,f,k,r){const base=SP.filter(x=>(!f||x.ci===+f)&&(!k||window.PARTS[x.ci][2]===k)&&(!tl||x.hay.includes(tl)));
+  $("#legend").innerHTML=TIERN.map(n=>`<button class="lg r-${n}" data-rar="${n}" aria-pressed="${r===n}" title="${esc(tierDesc(n))}"><i></i>${n}<b>${base.filter(x=>x.rar===n).length}</b></button>`).join("")}
 function render(o={}){
-  const t=q.value.trim(),tl=t.toLowerCase(),f=sel.value,k=kindSel.value,act=!!(tl||f||k);vis=[];const counts=Array(N).fill(0);
+  const t=q.value.trim(),tl=t.toLowerCase(),f=sel.value,k=kindSel.value,r=rarSel.value,ord=ordSel.value,act=!!(tl||f||k||r);vis=[];const counts=Array(N).fill(0);
   dir.className=o.anim?"anim":"";
   dir.innerHTML=DIRECTORY.map(([c],ci)=>{
     if(f&&+f!==ci)return"";const d=window.PARTS[ci];if(k&&d[2]!==k)return"";
-    const ms=SP.filter(x=>x.ci===ci&&(!tl||x.hay.includes(tl)));counts[ci]=ms.length;if(!ms.length)return"";
+    let ms=SP.filter(x=>x.ci===ci&&(!r||x.rar===r)&&(!tl||x.hay.includes(tl)));if(ord==="hi")ms=[...ms].sort((a,b)=>TIERN.indexOf(b.rar)-TIERN.indexOf(a.rar));else if(ord==="lo")ms=[...ms].sort((a,b)=>TIERN.indexOf(a.rar)-TIERN.indexOf(b.rar));else if(ord==="az")ms=[...ms].sort((a,b)=>a.name.localeCompare(b.name));counts[ci]=ms.length;if(!ms.length)return"";
     vis.push(...ms);if(o.auto&&act)open.add(ci);const op=open.has(ci);
     return`<section class="cat${op?" open":""}" data-i="${ci}" id="c${ci}" style="--c:${ci}"><button class="ch" aria-expanded="${op}" aria-controls="b${ci}"><span class="thumb">${scene(ci,"t"+ci)}</span><span class="num">${String(ci+1).padStart(2,"0")}</span><span class="nm">${esc(c)}</span><span class="ct">${act?ms.length+" of "+d[3].length:ms.length} species</span><span class="chev"></span></button><div class="bd" id="b${ci}"><div><div class="${view==="list"?"ls":"gr"}">${ms.map((x,i)=>view==="list"?row(x,i,t):card(x,i,t)).join("")}</div></div></div></section>`}).join("");
   dir.hidden=!vis.length;$("#none").hidden=vis.length>0;
   if(!vis.length)$("#noneMsg").textContent=t?`No species match "${t}".`:"No species match these filters.";
   dir.querySelectorAll("img").forEach(i=>{if(i.complete&&i.naturalWidth){i.closest(".ph").classList.add("ldd")}});
-  status(t,f,k);panels.forEach((p,i)=>p.classList.toggle("dim",act&&!counts[i]));
+  legend(tl,f,k,r);status(t,f,k,r);panels.forEach((p,i)=>p.classList.toggle("dim",act&&!counts[i]));
 }
 // dossier drawer
 const SEC=[["Everyday life among humans","life"],["Physical traits","look"],["Temperament and social habits","temper"],["Practical strengths","strong"],["Everyday quirks and drawbacks","quirk"],["A.R.A. FLARE notes","note"]];
@@ -400,8 +429,8 @@ function dossier(x){
   const list=vis.includes(x)?vis:SP,pos=list.indexOf(x)+1;
   return`<div class="dh"><div class="dn"><button class="nv" data-nav="-1" aria-label="Previous species">&#8249;</button><span>${pos} of ${list.length}</span><button class="nv" data-nav="1" aria-label="Next species">&#8250;</button></div><button class="btn" data-close>Close</button></div>
 ${imgWrap(x,"m","dimg")}<div class="dcap"><span>${esc(x.kind)}: ${esc(refTitle(x))}</span><a href="${wiki(x)}" target="_blank" rel="noopener noreferrer">Read on Wikipedia</a></div>
-<div class="db"><span class="tag">${TAG}</span><h2>${esc(x.name)}</h2><p class="lead">${esc(x.sum)}</p>
-<dl class="meta"><dt>Division</dt><dd>${esc(x.cat)}</dd><dt>Classification</dt><dd>${TAG}</dd><dt>Standing</dt><dd>Everyday resident alongside humans</dd></dl>
+<div class="db"><span class="tag">${TAG}</span> ${rarB(x)}<h2>${esc(x.name)}</h2><p class="lead">${esc(x.sum)}</p>
+<dl class="meta"><dt>Division</dt><dd>${esc(x.cat)}</dd><dt>Classification</dt><dd>${TAG}</dd><dt>Rarity</dt><dd><span class="rtx r-${x.rar}">${x.rar}</span>, ${esc(tierDesc(x.rar))}</dd><dt>Strength basis</dt><dd>${esc(x.kind)}: ${esc(refTitle(x))}</dd><dt>Standing</dt><dd>Everyday resident alongside humans</dd></dl>
 ${SEC.map(([h,key],i)=>`<section class="ds${key==="note"?" fl":""}" style="--k:${i}"><h3>${h}</h3><p>${esc(x[key])}</p></section>`).join("")}
 <div class="sim"><span>Related species</span>${relIdx(x).map(r=>`<button class="chip" data-sp="${esc(r.name)}">${esc(r.name)}</button>`).join("")}</div>
 <div class="acts"><button class="btn" data-copy>Copy entry</button><button class="btn" data-link>Copy link</button><a class="btn" href="${wiki(x)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Reference article</a></div></div>`}
@@ -417,7 +446,7 @@ function closeSp(){if(!drawer.classList.contains("on"))return;drawer.classList.r
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
 function step(d){const list=vis.includes(curSp)?vis:SP;openSp(list[(list.indexOf(curSp)+d+list.length)%list.length].name,true)}
-function entryText(x){return`${x.name} (${TAG})\nDivision: ${x.cat}\n\n${x.sum}\n\n${SEC.map(([h,k])=>h+": "+x[k]).join("\n")}\n\nReference: ${wiki(x)}`}
+function entryText(x){return`${x.name} (${TAG})\nDivision: ${x.cat}\nRarity: ${x.rar}\n\n${x.sum}\n\n${SEC.map(([h,k])=>h+": "+x[k]).join("\n")}\n\nReference: ${wiki(x)}`}
 function copy(text,msg){
   const done=()=>toast(msg),fb=()=>{const a=document.createElement("textarea");a.value=text;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(done,fb):fb()}
@@ -429,8 +458,8 @@ setRM(storedRM===null?matchMedia("(prefers-reduced-motion: reduce)").matches:sto
 // events
 function toggleCat(c){const i=+c.dataset.i,b=c.querySelector(".ch"),o=!open.has(i);o?open.add(i):open.delete(i);c.classList.toggle("open",o);b.setAttribute("aria-expanded",o);
   if(o){c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),900)}go(i)}
-function openCat(i){q.value="";sel.value="";kindSel.value="";open.add(i);render();const c=$("#c"+i);c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),900);c.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})}
-function reset(msg){q.value="";sel.value="";kindSel.value="";render({anim:true});if(msg)toast("Filters reset")}
+function openCat(i){q.value="";sel.value="";kindSel.value="";rarSel.value="";open.add(i);render();const c=$("#c"+i);c.classList.add("pop");setTimeout(()=>c.classList.remove("pop"),900);c.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})}
+function reset(msg){q.value="";sel.value="";kindSel.value="";rarSel.value="";ordSel.value="";render({anim:true});if(msg)toast("Filters reset")}
 document.addEventListener("click",e=>{
   const t=e.target;
   if(t.closest("a.rf"))return;
@@ -440,8 +469,9 @@ document.addEventListener("click",e=>{
   if(t.closest("[data-link]"))return copy(location.href.split("#")[0]+"#species="+encodeURIComponent(curSp.name),"Copied link to "+curSp.name);
   const s=t.closest("[data-sp]");if(s)return openSp(s.dataset.sp,drawer.classList.contains("on"));
   const v=t.closest("[data-view]");if(v){view=v.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b===v));render({anim:true});return toast(view==="cards"?"Cards view":"List view")}
-  const c=t.closest("[data-clear]");if(c){const w=c.dataset.clear;if(w==="all")return reset(true);({q:()=>q.value="",sel:()=>sel.value="",kind:()=>kindSel.value=""})[w]();return render({anim:true,auto:true})}
+  const c=t.closest("[data-clear]");if(c){const w=c.dataset.clear;if(w==="all")return reset(true);({q:()=>q.value="",sel:()=>sel.value="",kind:()=>kindSel.value="",rar:()=>rarSel.value=""})[w]();return render({anim:true,auto:true})}
   if(t.closest("#clr")){q.value="";q.focus();return render({anim:true})}
+  const lg=t.closest("[data-rar]");if(lg){rarSel.value=rarSel.value===lg.dataset.rar?"":lg.dataset.rar;render({anim:true,auto:true});return toast(rarSel.value?lg.dataset.rar+" species":"Rarity filter cleared")}
   if(t.closest("#reset"))return reset(true);
   if(t.closest("#expAll")){document.querySelectorAll(".cat").forEach(c=>{open.add(+c.dataset.i);c.classList.add("open");c.querySelector(".ch").setAttribute("aria-expanded",true)});return toast("Expanded all divisions")}
   if(t.closest("#colAll")){open.clear();document.querySelectorAll(".cat").forEach(c=>{c.classList.remove("open");c.querySelector(".ch").setAttribute("aria-expanded",false)});return toast("Collapsed all divisions")}
@@ -455,7 +485,7 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".sp,.cd")){e.preventDefault();return openSp(e.target.dataset.sp)}
   if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!on){e.preventDefault();q.focus();q.scrollIntoView({block:"center"})}
 });
-q.addEventListener("input",()=>render({auto:true}));sel.onchange=kindSel.onchange=()=>render({anim:true,auto:true});
+q.addEventListener("input",()=>render({auto:true}));sel.onchange=kindSel.onchange=rarSel.onchange=ordSel.onchange=()=>render({anim:true,auto:true});
 render({anim:true});
 const m=location.hash.match(/species=([^&]+)/);if(m)setTimeout(()=>openSp(decodeURIComponent(m[1])),300);
 </script>
